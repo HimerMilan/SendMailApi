@@ -1,3 +1,7 @@
+using Scalar.AspNetCore;
+using SendMailApi.Models;
+using SendMailApi.Services;
+using SendMailApi.Services.Interfaces;
 
 namespace SendMailApi
 {
@@ -7,24 +11,26 @@ namespace SendMailApi
         {
             var builder = WebApplication.CreateBuilder(args);
 
+            builder.Services.AddScoped<ISend, Send>();
+
+            builder.Services.AddDbContext<SendmailContext>();
+
             // Add services to the container.
 
             builder.Services.AddControllers();
-            // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
 
             var app = builder.Build();
 
-            // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
                 app.MapOpenApi();
+                app.MapScalarApiReference();
             }
 
             app.UseHttpsRedirection();
 
             app.UseAuthorization();
-
 
             app.MapControllers();
 
